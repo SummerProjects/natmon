@@ -1,0 +1,156 @@
+services:
+
+  traefik:
+    image: traefik:v2.11
+    container_name: traefik
+    restart: unless-stopped
+
+    command:
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --providers.docker=true
+      - --providers.docker.endpoint=unix:///var/run/docker.sock
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+
+    ports:
+      - "80:80"
+      - "8080:8080"
+
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
+    networks:
+      - office-network
+
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: unless-stopped
+
+    ports:
+      - "3000:3000"
+      - "2222:22"
+
+    volumes:
+      - ./data/gitea:/data
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gitea.rule=PathPrefix(`/gitea`)"
+      - "traefik.http.routers.gitea.entrypoints=web"
+      - "traefik.http.middlewares.gitea-strip.stripprefix.prefixes=/gitea"
+      - "traefik.http.routers.gitea.middlewares=gitea-strip"
+      - "traefik.http.services.gitea.loadbalancer.server.port=3000"
+
+    networks:
+      - office-network
+
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    restart: unless-stopped
+
+    volumes:
+      - ./data/filebrowser:/srv
+      - ./data/filebrowser/database.db:/database.db
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.files.rule=PathPrefix(`/files`)"
+      - "traefik.http.routers.files.entrypoints=web"
+      - "traefik.http.middlewares.files-strip.stripprefix.prefixes=/files"
+      - "traefik.http.routers.files.middlewares=files-strip"
+      - "traefik.http.services.files.loadbalancer.server.port=80"
+
+    networks:
+      - office-network
+
+  whoami:
+    image: traefik/whoami
+    container_name: whoami
+    restart: unless-stopped
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.test.rule=PathPrefix(`/test`)"
+      - "traefik.http.routers.test.entrypoints=web"
+      - "traefik.http.middlewares.test-strip.stripprefix.prefixes=/test"
+      - "traefik.http.routers.test.middlewares=test-strip"
+      - "traefik.http.services.test.loadbalancer.server.port=80"
+
+    networks:
+      - office-network    
+
+  attendance:
+    build:
+      context: ./attendance
+
+    container_name: attendance
+
+    restart: unless-stopped
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.attendance.rule=PathPrefix(`/attendance`)"
+      - "traefik.http.routers.attendance.entrypoints=web"
+      - "traefik.http.middlewares.attendance-strip.stripprefix.prefixes=/attendance"
+      - "traefik.http.routers.attendance.middlewares=attendance-strip"
+      - "traefik.http.services.attendance.loadbalancer.server.port=5000"
+
+    networks:
+      - office-network
+
+  portal:
+    build:
+      context: ./portal
+
+    container_name: portal
+
+    restart: unless-stopped
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.portal.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.portal.entrypoints=web"
+      - "traefik.http.services.portal.loadbalancer.server.port=5001"
+    networks:
+      - office-network  
+
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    restart: unless-stopped
+
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "3002:3000"
+
+    volumes:
+      - ./data/adguard/work:/opt/adguardhome/work
+      - ./data/adguard/conf:/opt/adguardhome/conf
+
+  gitportal:
+    build:
+      context: ./gitportal
+
+    container_name: gitportal
+
+    restart: unless-stopped
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.gitportal.rule=PathPrefix(`/git`)"
+      - "traefik.http.routers.gitportal.entrypoints=web"
+      - "traefik.http.middlewares.git-strip.stripprefix.prefixes=/git"
+      - "traefik.http.routers.gitportal.middlewares=git-strip"
+      - "traefik.http.services.gitportal.loadbalancer.server.port=5003"
+
+    networks:
+      - office-network      
+  
+networks:
+  office-network:
+    driver: bridge
+

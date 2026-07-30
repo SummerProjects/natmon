@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GX Remote Access Gateway</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <h2>GX Gateway</h2>
+
+        </div>
+
+        <ul>
+
+            <li class="active">
+                <i class="fa-solid fa-gauge-high"></i>
+                Dashboard
+            </li>
+
+            <li>
+                <i class="fa-solid fa-server"></i>
+                Services
+            </li>
+
+            <li>
+                <i class="fa-brands fa-docker"></i>
+                Containers
+            </li>
+
+            <li>
+                <i class="fa-solid fa-users"></i>
+                Users
+            </li>
+
+            <li>
+                <i class="fa-solid fa-chart-line"></i>
+                Reports
+            </li>
+
+            <li>
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="content">
+
+        <!-- Header -->
+
+        <header>
+
+            <div>
+
+                <h1>GX Remote Access Gateway</h1>
+
+                <p>Unified Infrastructure Management Platform</p>
+
+            </div>
+
+            <div class="status">
+
+                🟢 Gateway Online
+
+            </div>
+
+        </header>
+
+        <!-- Statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <h2>4</h2>
+
+                <span>Total Services</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>4</h2>
+
+                <span>Running</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>99.9%</h2>
+
+                <span>Gateway Uptime</span>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h2>Admin</h2>
+
+                <span>Current User</span>
+
+            </div>
+
+        </section>
+
+        <!-- Service Cards -->
+
+        <section class="services">
+
+            <!-- Gitea -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-code-branch icon"></i>
+
+                <h3>Git Repository</h3>
+
+                <p>Internal Git Version Control Server</p>
+
+                <div class="badge">
+
+                    Running
+
+                </div>
+
+                <a href="/git">
+
+                    Open Service
+
+                </a>
+
+            </div>
+
+            <!-- File Browser -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-folder-open icon"></i>
+
+                <h3>File Browser</h3>
+
+                <p>Company Documents & Storage</p>
+
+                <div class="badge">
+
+                    Running
+
+                </div>
+
+                <a href="/files">
+
+                    Open Service
+
+                </a>
+
+            </div>
+
+            <!-- Attendance -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-user-clock icon"></i>
+
+                <h3>Attendance</h3>
+
+                <p>Employee Attendance System</p>
+
+                <div class="badge">
+
+                    Running
+
+                </div>
+
+                <a href="/attendance">
+
+                    Open Service
+
+                </a>
+
+            </div>
+
+            <!-- Test -->
+
+            <div class="service-card">
+
+                <i class="fa-solid fa-vial icon"></i>
+
+                <h3>Gateway Test</h3>
+
+                <p>Gateway Connectivity Verification</p>
+
+                <div class="badge">
+
+                    Running
+
+                </div>
+
+                <a href="/test">
+
+                    Open Service
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Dashboard -->
+
+        <section class="bottom-section">
+
+            <div class="system-overview">
+
+                <h2>System Overview</h2>
+
+                <table>
+
+                    <tr>
+
+                        <td>Gateway Status</td>
+
+                        <td>🟢 Online</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Docker Containers</td>
+
+                        <td>4 Running</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Server IP</td>
+
+                        <td>192.168.0.169</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Reverse Proxy</td>
+
+                        <td>Traefik</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Gateway Version</td>
+
+                        <td>v1.0</td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="recent-activity">
+
+                <h2>Recent Activity</h2>
+
+                <ul>
+
+                    <li>🟢 Gateway Started Successfully</li>
+
+                    <li>📁 File Browser Connected</li>
+
+                    <li>💻 Git Repository Running</li>
+
+                    <li>🕒 Attendance Portal Available</li>
+
+                    <li>🌐 Reverse Proxy Active</li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

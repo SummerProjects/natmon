@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="page-wrapper">
+
+<div class="container-xl py-4">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<div>
+
+<h2 class="page-title">
+
+Attendance Dashboard
+
+</h2>
+
+<div class="text-secondary">
+
+Welcome,
+
+<strong>{{ username }}</strong>
+
+</div>
+
+</div>
+
+<div>
+
+<a href="/logout" class="btn btn-danger">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+</div>
+
+</div>
+
+
+<div class="row row-deck row-cards mb-4">
+
+<div class="col-sm-6 col-lg-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<div class="text-secondary">
+
+Present
+
+</div>
+
+<div class="h1 text-success">
+
+22
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-sm-6 col-lg-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<div class="text-secondary">
+
+Absent
+
+</div>
+
+<div class="h1 text-danger">
+
+3
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-sm-6 col-lg-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<div class="text-secondary">
+
+Late
+
+</div>
+
+<div class="h1 text-warning">
+
+2
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-sm-6 col-lg-3">
+
+<div class="card">
+
+<div class="card-body">
+
+<div class="text-secondary">
+
+Attendance %
+
+</div>
+
+<div class="h1 text-primary">
+
+92%
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-header">
+
+<h3 class="card-title">
+
+Attendance History
+
+</h3>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-vcenter table-hover">
+
+<thead>
+
+<tr>
+
+<th>Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in attendance %}
+
+<tr>
+
+<td>
+
+{{ item.date }}
+
+</td>
+
+<td>
+
+{% if item.status=="Present" %}
+
+<span class="badge bg-success">
+
+Present
+
+</span>
+
+{% elif item.status=="Absent" %}
+
+<span class="badge bg-danger">
+
+Absent
+
+</span>
+
+{% elif item.status=="Late" %}
+
+<span class="badge bg-warning text-dark">
+
+Late
+
+</span>
+
+{% else %}
+
+<span class="badge bg-secondary">
+
+{{ item.status }}
+
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/js/tabler.min.js"></script>
+
+</body>
+
+</html>

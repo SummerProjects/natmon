@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Git Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-brands fa-git-alt"></i>
+            <span>GX Git</span>
+        </div>
+
+        <nav>
+
+            <a href="#" class="active">
+                <i class="fa-solid fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-book"></i>
+                Repositories
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-code-pull-request"></i>
+                Pull Requests
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-bug"></i>
+                Issues
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-users"></i>
+                Teams
+            </a>
+
+            <a href="#">
+                <i class="fa-solid fa-gear"></i>
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+
+        <!-- Navbar -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                        type="text"
+                        placeholder="Search repositories..."
+                >
+
+            </div>
+
+            <div class="profile">
+
+                <button class="new-btn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    New Repository
+
+                </button>
+
+                <i class="fa-solid fa-bell notification"></i>
+
+                <div class="avatar">
+
+                    A
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome -->
+
+        <section class="welcome">
+
+            <h1>Company Git Management</h1>
+
+            <p>
+
+                Manage repositories, developers and source code from one dashboard.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- Stats -->
+
+        <section class="stats">
+
+            <div class="card">
+
+                <h3>Repositories</h3>
+
+                <h2>{{ repositories|length }}</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Developers</h3>
+
+                <h2>12</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Today's Commits</h3>
+
+                <h2>57</h2>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Server</h3>
+
+                <h2 class="online">
+
+                    <i class="fa-solid fa-circle"></i>
+
+                    Online
+
+                </h2>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Repository Section -->
+
+        <section class="repo-section">
+
+            <div class="repo-header">
+
+                <h2>Repositories</h2>
+
+            </div>
+
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Visibility</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for repo in repositories %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+
+                            {{ repo.name }}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ repo.description }}
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge">
+
+                            {{ repo.visibility }}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                    {% if role == "admin" %}
+
+                        <button class="new-btn">
+                            <i class="fa-solid fa-gear"></i>
+
+                            New Repository
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- Recent Activity -->
+
+        <section class="activity">
+
+            <h2>Recent Activity</h2>
+
+            <ul>
+
+                <li>
+
+                    <i class="fa-solid fa-code-commit"></i>
+
+                    GX-Remote-Access updated 15 minutes ago.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-folder-plus"></i>
+
+                    Attendance-System repository created.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    New developer joined the project.
+
+                </li>
+
+                <li>
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Backup completed successfully.
+
+                </li>
+
+            </ul>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
