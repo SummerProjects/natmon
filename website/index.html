@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GX Office Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚀 GX Office Portal</h1>
+    <p>Hosted using Kubernetes</p>
+<h3>Served by Pod: {{POD_NAME}}</h3>
+
+    <div class="card">
+        <h2>🌐 Website</h2>
+        <p>Status: Running</p>
+        <a href="/" class="btn">Open Website</a>
+    </div>
+
+    <div class="card">
+        <h2>💻 Gitea</h2>
+        <p>Status: Running</p>
+        <a href="/git" class="btn">Open Gitea</a>
+    </div>
+
+    <div class="card">
+        <h2>☁ Nextcloud</h2>
+        <p>Status: Running</p>
+        <a href="/files" class="btn">Open Nextcloud</a>
+    </div>
+
+</div>
+
+</body>
+</html>
