@@ -1,0 +1,4 @@
+.htpasswd
+.env
+.DS_Store
+*.log.htpasswd
